@@ -1,0 +1,145 @@
+{
+  "name": "@webwriter/virtual-tour",
+  "version": "1.0.0",
+  "description": "Explore places in 360° panoramas and pictures connected by hotspots.",
+  "keywords": [
+    "webwriter-widget",
+    "widget-presentational",
+    "isced2011-1",
+    "isced2011-2",
+    "isced2011-3",
+    "isced2011-4",
+    "isced2011-5",
+    "isced2011-6",
+    "isced2011-7",
+    "isced2011-8",
+    "iscedf2013-01",
+    "iscedf2013-02",
+    "iscedf2013-03",
+    "iscedf2013-04",
+    "iscedf2013-05",
+    "iscedf2013-06",
+    "iscedf2013-07",
+    "iscedf2013-08",
+    "iscedf2013-09",
+    "iscedf2013-10",
+    "widget-editable",
+    "widget-has-content",
+    "widget-allows-pointer-input",
+    "widget-allows-keyboard-input",
+    "widget-allows-touch-input",
+    "widget-responsive",
+    "widget-printable",
+    "widget-configurable",
+    "widget-testable",
+    "widget-supports-shared-dependencies",
+    "virtual-tour",
+    "panorama",
+    "360",
+    "hotspots",
+    "widget-lang-en",
+    "widget-lang-en-US",
+    "widget-lang-de",
+    "widget-lang-de-DE"
+  ],
+  "license": "MIT",
+  "author": "",
+  "scripts": {
+    "prepublishOnly": "npx @webwriter/build --shared-dependencies",
+    "dev": "npx @webwriter/build dev --shared-dependencies",
+    "localize": "lit-localize extract && npx @webwriter/build localize && lit-localize build"
+  },
+  "dependencies": {
+    "@lit/localize": "^0.12.2",
+    "@webwriter/lit": "^3.4.0",
+    "@webwriter/widget": "^1.6.0",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@lit/localize-tools": "^0.8.2",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@webwriter/build": "^1.15.0",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    "./widgets/webwriter-virtual-tour.*": {
+      "source": "./src/widgets/webwriter-virtual-tour.ts",
+      "default": "./dist/widgets/webwriter-virtual-tour.*"
+    },
+    "./widgets/webwriter-virtual-tour-scene.*": {
+      "source": "./src/widgets/webwriter-virtual-tour-scene.ts",
+      "default": "./dist/widgets/webwriter-virtual-tour-scene.*"
+    },
+    "./widgets/webwriter-virtual-tour-hotspot.*": {
+      "source": "./src/widgets/webwriter-virtual-tour-hotspot.ts",
+      "default": "./dist/widgets/webwriter-virtual-tour-hotspot.*"
+    },
+    "./snippets/virtual-tour.html": "./snippets/virtual-tour.html",
+    "./tests/geometry.*": {
+      "source": "./tests/geometry.test.ts",
+      "default": "./dist/tests/geometry.*"
+    },
+    "./tests/read-mode.*": {
+      "source": "./tests/read-mode.test.ts",
+      "default": "./dist/tests/read-mode.*"
+    },
+    "./tests/edit-mode.*": {
+      "source": "./tests/edit-mode.test.ts",
+      "default": "./dist/tests/edit-mode.*"
+    },
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./custom-elements.json": "./custom-elements.json"
+  },
+  "editingConfig": {
+    ".": {
+      "label": {
+        "_": "Virtual Tour",
+        "de": "Virtueller Rundgang"
+      },
+      "description": {
+        "_": "Explore places in 360° panoramas and pictures connected by hotspots.",
+        "de": "Orte in 360°-Panoramen und Bildern erkunden, die durch Hotspots verbunden sind."
+      }
+    },
+    "./widgets/webwriter-virtual-tour": {
+      "label": {
+        "_": "Virtual Tour",
+        "de": "Virtueller Rundgang"
+      },
+      "content": "webwriter-virtual-tour-scene+",
+      "resize": "inline"
+    },
+    "./widgets/webwriter-virtual-tour-scene": {
+      "label": {
+        "_": "Scene",
+        "de": "Szene"
+      },
+      "group": "",
+      "content": "picture flow* webwriter-virtual-tour-hotspot*",
+      "excludedDescendants": [
+        "webwriter-virtual-tour",
+        "webwriter-virtual-tour-scene"
+      ],
+      "uninsertable": true
+    },
+    "./widgets/webwriter-virtual-tour-hotspot": {
+      "label": {
+        "_": "Hotspot",
+        "de": "Hotspot"
+      },
+      "group": "",
+      "content": "flow*",
+      "excludedDescendants": [
+        "webwriter-virtual-tour",
+        "webwriter-virtual-tour-scene",
+        "webwriter-virtual-tour-hotspot"
+      ],
+      "uninsertable": true
+    }
+  },
+  "customElements": "custom-elements.json"
+}

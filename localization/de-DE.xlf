@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="de-DE" source-language="en-US" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="sf4d539e610f3a2aa">
+  <source>Go to <x id="0" equiv-text="${name}"/></source>
+        <target>Gehe zu <x id="0" equiv-text="${name}"/></target>
+</trans-unit>
+<trans-unit id="sa348c16c7e7e7f9c">
+  <source>Hotspot</source>
+        <target>Hotspot</target>
+</trans-unit>
+<trans-unit id="sc2d83830e4e179ac">
+  <source>Goes to a scene; the content is not shown.</source>
+        <target>Führt zu einer Szene; der Inhalt wird nicht gezeigt.</target>
+</trans-unit>
+<trans-unit id="s467f30fb527f334f">
+  <source>The target scene is missing.</source>
+        <target>Die Zielszene fehlt.</target>
+</trans-unit>
+<trans-unit id="sdef2e7d3afa2adca">
+  <source>Content of the dialog:</source>
+        <target>Inhalt des Dialogs:</target>
+</trans-unit>
+<trans-unit id="s5e8250fb85d64c23">
+  <source>Close</source>
+        <target>Schließen</target>
+</trans-unit>
+<trans-unit id="s4a9a31623ab5f213">
+  <source>Scene</source>
+        <target>Szene</target>
+</trans-unit>
+<trans-unit id="s8deb23eac8eb0c0f">
+  <source>360° panorama</source>
+        <target>360°-Panorama</target>
+</trans-unit>
+<trans-unit id="s48fb8aeb0a8a1d55">
+  <source>Static picture</source>
+        <target>Statisches Bild</target>
+</trans-unit>
+<trans-unit id="s1e5148503271172a">
+  <source>Describe the picture in its alternative text.</source>
+        <target>Beschreiben Sie das Bild in seinem Alternativtext.</target>
+</trans-unit>
+<trans-unit id="s7a8a35d3e47006dd">
+  <source>Scene: <x id="0" equiv-text="${name}"/></source>
+        <target>Szene: <x id="0" equiv-text="${name}"/></target>
+</trans-unit>
+<trans-unit id="s6459d836a14d1af5">
+  <source>Scene <x id="0" equiv-text="${number}"/></source>
+        <target>Szene <x id="0" equiv-text="${number}"/></target>
+</trans-unit>
+<trans-unit id="s2652c58a7779e98a">
+  <source>New hotspot</source>
+        <target>Neuer Hotspot</target>
+</trans-unit>
+<trans-unit id="s9f9db95ab06333c0">
+  <source>Hotspot added.</source>
+        <target>Hotspot hinzugefügt.</target>
+</trans-unit>
+<trans-unit id="s20165e477012089f">
+  <source>Start view saved.</source>
+        <target>Startansicht gespeichert.</target>
+</trans-unit>
+<trans-unit id="s79f449e9c32ad920">
+  <source>Scenes</source>
+        <target>Szenen</target>
+</trans-unit>
+<trans-unit id="s49e40cf5d9d64f48">
+  <source>Hotspots in this scene</source>
+        <target>Hotspots in dieser Szene</target>
+</trans-unit>
+<trans-unit id="s354352036f027d62">
+  <source>This scene has no hotspots.</source>
+        <target>Diese Szene hat keine Hotspots.</target>
+</trans-unit>
+<trans-unit id="sbdbb7f7f4845edb3">
+  <source>Add scenes from images…</source>
+        <target>Szenen aus Bildern hinzufügen …</target>
+</trans-unit>
+<trans-unit id="s4a9c975e50c1c4ff">
+  <source>Add hotspot</source>
+        <target>Hotspot hinzufügen</target>
+</trans-unit>
+<trans-unit id="se24adf103b399980">
+  <source>Use this view as start view</source>
+        <target>Diese Ansicht als Startansicht verwenden</target>
+</trans-unit>
+<trans-unit id="saf7b52c5776545d3">
+  <source>Make start scene</source>
+        <target>Zur Startszene machen</target>
+</trans-unit>
+<trans-unit id="s7e0b6991323b2214">
+  <source>Click into the picture to place the hotspot. Escape cancels.</source>
+        <target>Klicken Sie in das Bild, um den Hotspot zu setzen. Escape bricht ab.</target>
+</trans-unit>
+<trans-unit id="sab5596a8d1e4748b">
+  <source>Add scenes from images to start the tour.</source>
+        <target>Fügen Sie Szenen aus Bildern hinzu, um die Tour zu beginnen.</target>
+</trans-unit>
+<trans-unit id="s1f752a33eff7b00b">
+  <source>This tour has no scenes yet.</source>
+        <target>Diese Tour hat noch keine Szenen.</target>
+</trans-unit>
+<trans-unit id="s899f98b8179156b3">
+  <source>Add a picture to this scene below.</source>
+        <target>Fügen Sie dieser Szene unten ein Bild hinzu.</target>
+</trans-unit>
+<trans-unit id="s0bd2344404586e64">
+  <source>This scene has no picture.</source>
+        <target>Diese Szene hat kein Bild.</target>
+</trans-unit>
+<trans-unit id="s416a918bc35e3b5e">
+  <source>Virtual tour</source>
+        <target>Virtueller Rundgang</target>
+</trans-unit>
+<trans-unit id="se91196492cfc5bfe">
+  <source>virtual tour</source>
+        <target>virtueller Rundgang</target>
+</trans-unit>
+<trans-unit id="sc16e00a7a8b2fde2">
+  <source>Back</source>
+        <target>Zurück</target>
+</trans-unit>
+<trans-unit id="sc65ea2cf2f21a13a">
+  <source>Zoom out</source>
+        <target>Verkleinern</target>
+</trans-unit>
+<trans-unit id="s236ae937cbcd6a39">
+  <source>Zoom in</source>
+        <target>Vergrößern</target>
+</trans-unit>
+<trans-unit id="s45a359a3fa397256">
+  <source>List view</source>
+        <target>Listenansicht</target>
+</trans-unit>
+<trans-unit id="sa3d326f1be347f60">
+  <source>Full screen</source>
+        <target>Vollbild</target>
+</trans-unit>
+<trans-unit id="s394c70f620b483e9">
+  <source>picture</source>
+        <target>Bild</target>
+</trans-unit>
+<trans-unit id="s171a47ef6f1b83f9">
+  <source>Drag or use the arrow keys to look around, plus and minus to zoom.</source>
+        <target>Ziehen Sie das Bild oder nutzen Sie die Pfeiltasten, um sich umzusehen, und Plus und Minus zum Zoomen.</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

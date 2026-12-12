@@ -1,0 +1,729 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-virtual-tour-hotspot.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A point of interest in a `webwriter-virtual-tour-scene`, used only as a direct child of a scene after its\npicture and text. The tour shows it as a labelled button on the picture. With a `target` the button goes to\nthat scene; without one it opens a dialog with the hotspot's content: text, images, audio, video, links.\n\nOn a 360° panorama the hotspot sits at `yaw` and `pitch`; on a static picture at `x` and `y`.",
+          "name": "WebwriterVirtualTourHotspot",
+          "slots": [
+            {
+              "description": "The content of the dialog: flow content such as paragraphs, lists, pictures, audio, video and links. Ignored when the hotspot has a `target`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize"
+            },
+            {
+              "kind": "field",
+              "name": "msg"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The button text and the dialog's heading, plain text. Empty: the target scene's label, or \"Hotspot\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "yaw",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a panorama: direction in degrees from the image centre, -180 to 180, positive to the right.",
+              "attribute": "yaw",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pitch",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a panorama: height in degrees above the horizon, -90 (straight down) to 90 (straight up).",
+              "attribute": "pitch",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "x",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a static picture: distance of the marker's centre from the left edge, in percent of the width (0–100).",
+              "attribute": "x",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "y",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a static picture: distance of the marker's centre from the top edge, in percent of the height (0–100).",
+              "attribute": "y",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The `scene-key` of the scene this hotspot goes to. Empty: the hotspot opens its content instead.",
+              "attribute": "target",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "scene",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The scene this hotspot belongs to, or null outside a scene.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "targetScene",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The scene this hotspot goes to, or null if it has no target or the target is missing.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "displayLabel",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text the button and dialog show.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "hasContent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the hotspot has content to show: any element or text besides white space.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the content dialog in read mode. Does nothing in edit mode or for a hotspot with a target."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the content dialog."
+            },
+            {
+              "kind": "field",
+              "name": "opened",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the content dialog is open.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "description": "Edit mode: marks this hotspot as the one selected in the tour. Not saved."
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "Record<string, OptionDeclaration>"
+              },
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The button text and the dialog's heading, plain text. Empty: the target scene's label, or \"Hotspot\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "yaw",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a panorama: direction in degrees from the image centre, -180 to 180, positive to the right.",
+              "fieldName": "yaw"
+            },
+            {
+              "name": "pitch",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a panorama: height in degrees above the horizon, -90 (straight down) to 90 (straight up).",
+              "fieldName": "pitch"
+            },
+            {
+              "name": "x",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a static picture: distance of the marker's centre from the left edge, in percent of the width (0–100).",
+              "fieldName": "x"
+            },
+            {
+              "name": "y",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "On a static picture: distance of the marker's centre from the top edge, in percent of the height (0–100).",
+              "fieldName": "y"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The `scene-key` of the scene this hotspot goes to. Empty: the hotspot opens its content instead.",
+              "fieldName": "target"
+            }
+          ],
+          "superclass": {
+            "name": "LitElementWw",
+            "package": "@webwriter/lit"
+          },
+          "tagName": "webwriter-virtual-tour-hotspot",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterVirtualTourHotspot",
+          "declaration": {
+            "name": "WebwriterVirtualTourHotspot",
+            "module": "src/widgets/webwriter-virtual-tour-hotspot.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-virtual-tour-hotspot",
+          "declaration": {
+            "name": "WebwriterVirtualTourHotspot",
+            "module": "src/widgets/webwriter-virtual-tour-hotspot.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-virtual-tour-scene.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One place of a `webwriter-virtual-tour`, used only as its direct child. It holds, in this order, a `picture`\nwith the scene's image, optional text that the tour shows below the image, and its\n`webwriter-virtual-tour-hotspot` children.\n\nA `panorama` scene shows an equirectangular 360° image (twice as wide as high) that readers turn around in;\n`yaw`, `pitch` and `fov` set the view it opens with. A `static` scene shows the picture as it is.",
+          "name": "WebwriterVirtualTourScene",
+          "slots": [
+            {
+              "description": "The scene's `picture`, then flow content describing the scene, then its hotspots.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize"
+            },
+            {
+              "kind": "field",
+              "name": "msg"
+            },
+            {
+              "kind": "field",
+              "name": "sceneKey",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Unique key of the scene in its tour, made of letters, digits, `-` and `_`; `start-scene` and hotspot targets refer to it.",
+              "attribute": "scene-key",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Plain-text name of the scene, shown above the picture and in the scene list.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "SceneType | \"\""
+              },
+              "default": "\"\"",
+              "description": "`panorama` (default): an equirectangular 360° image; `static`: a flat picture.",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "yaw",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Panorama only: the direction the scene opens with, in degrees from the image centre (-180 to 180). Default 0.",
+              "attribute": "yaw",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pitch",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Panorama only: the height the scene opens with, in degrees above the horizon (-90 to 90). Default 0.",
+              "attribute": "pitch",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fov",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Panorama only: the vertical field of view the scene opens with, in degrees (20 to 120). Default 75.",
+              "attribute": "fov",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sceneType",
+              "type": {
+                "text": "SceneType"
+              },
+              "description": "The scene type with its default.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "image",
+              "type": {
+                "text": "HTMLImageElement | null"
+              },
+              "description": "The scene's image element, or null.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "hotspots",
+              "type": {
+                "text": "WebwriterVirtualTourHotspot[]"
+              },
+              "description": "The scene's hotspots in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "description": "Set by the tour: whether this scene is the one shown. Not saved.",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "Record<string, OptionDeclaration>"
+              },
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "scene-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Unique key of the scene in its tour, made of letters, digits, `-` and `_`; `start-scene` and hotspot targets refer to it.",
+              "fieldName": "sceneKey"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Plain-text name of the scene, shown above the picture and in the scene list.",
+              "fieldName": "label"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "SceneType | \"\""
+              },
+              "default": "\"\"",
+              "description": "`panorama` (default): an equirectangular 360° image; `static`: a flat picture.",
+              "fieldName": "type"
+            },
+            {
+              "name": "yaw",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Panorama only: the direction the scene opens with, in degrees from the image centre (-180 to 180). Default 0.",
+              "fieldName": "yaw"
+            },
+            {
+              "name": "pitch",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Panorama only: the height the scene opens with, in degrees above the horizon (-90 to 90). Default 0.",
+              "fieldName": "pitch"
+            },
+            {
+              "name": "fov",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Panorama only: the vertical field of view the scene opens with, in degrees (20 to 120). Default 75.",
+              "fieldName": "fov"
+            }
+          ],
+          "superclass": {
+            "name": "LitElementWw",
+            "package": "@webwriter/lit"
+          },
+          "tagName": "webwriter-virtual-tour-scene",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterVirtualTourScene",
+          "declaration": {
+            "name": "WebwriterVirtualTourScene",
+            "module": "src/widgets/webwriter-virtual-tour-scene.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-virtual-tour-scene",
+          "declaration": {
+            "name": "WebwriterVirtualTourScene",
+            "module": "src/widgets/webwriter-virtual-tour-scene.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-virtual-tour.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A virtual tour: scenes with 360° panoramas or static pictures, connected by hotspots. Readers look around by\ndragging, with the arrow keys or the zoom buttons, go from scene to scene through hotspots and open the content\nof the others in a dialog. A list view offers every scene and hotspot as plain buttons.\n\nChildren: only `webwriter-virtual-tour-scene` elements. In edit mode authors add scenes from image files, place\nhotspots by clicking into the picture, drag them to move them and set the start view and start scene.\n\nEverything works offline: the widget loads no code and no data, only the pictures the document names, and draws\npanoramas with its own WebGL 2 shader. Without WebGL a panorama is shown flat, as the whole image.",
+          "name": "WebwriterVirtualTour",
+          "cssProperties": [
+            {
+              "description": "Width to height of the picture area. Default `16 / 9`.",
+              "name": "--virtual-tour-aspect-ratio"
+            },
+            {
+              "description": "Color of the markers and focus rings. Default `#1a73e8`.",
+              "name": "--virtual-tour-accent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tour's frame.",
+              "name": "base"
+            },
+            {
+              "description": "The bar with Back, the scene's name, zoom, list view and full screen.",
+              "name": "toolbar"
+            },
+            {
+              "description": "Edit mode only: the bar with the scene picker and the authoring actions.",
+              "name": "edit-toolbar"
+            },
+            {
+              "description": "The picture with the hotspot markers.",
+              "name": "viewport"
+            },
+            {
+              "description": "A hotspot's button on the picture.",
+              "name": "marker"
+            },
+            {
+              "description": "The list view.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tour's `webwriter-virtual-tour-scene` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize"
+            },
+            {
+              "kind": "field",
+              "name": "msg"
+            },
+            {
+              "kind": "field",
+              "name": "startScene",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The `scene-key` of the scene the tour starts with. Empty or unknown: the first scene.",
+              "attribute": "start-scene",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Plain-text name of the tour, read by screen readers. Empty: \"Virtual tour\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showLabels",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show every hotspot's label next to its marker. Without it a label shows when the marker is pointed at or focused.",
+              "attribute": "show-labels",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "scenes",
+              "type": {
+                "text": "WebwriterVirtualTourScene[]"
+              },
+              "description": "The scenes in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentScene",
+              "type": {
+                "text": "WebwriterVirtualTourScene | null"
+              },
+              "description": "The scene shown now, or null in an empty tour.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentView",
+              "type": {
+                "text": "View"
+              },
+              "description": "The current view of a panorama: yaw, pitch and vertical field of view in degrees."
+            },
+            {
+              "kind": "field",
+              "name": "renderMode",
+              "type": {
+                "text": "\"webgl\" | \"flat\""
+              },
+              "description": "How the current scene is drawn: `webgl` for a panorama turned in 3D, `flat` for a picture shown as it is.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "goTo",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "sceneKey",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Goes to the scene with this `scene-key`. Returns false if there is none."
+            },
+            {
+              "kind": "method",
+              "name": "back",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Goes back to the scene shown before. Returns false at the start of the tour."
+            },
+            {
+              "kind": "field",
+              "name": "actions",
+              "type": {
+                "text": "Record<string, ActionDeclaration>"
+              },
+              "static": true,
+              "default": "{ addScenes: { label: { _: \"Add scenes from images\", de: \"Szenen aus Bildern hinzufügen\" }, input: { type: \"file\", accept: \"image/*\", multiple: true }, }, }"
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "Record<string, OptionDeclaration>"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "addScenes",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "files",
+                  "type": {
+                    "text": "File[]"
+                  }
+                }
+              ],
+              "description": "Adds a scene for each image file, after the last scene: an image about twice as wide as high becomes a 360°\npanorama, any other a static picture. The image is stored in the document as a data URL."
+            }
+          ],
+          "events": [
+            {
+              "name": "ww-scene-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "After the tour went to another scene; `detail.sceneKey` is its `scene-key`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "start-scene",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The `scene-key` of the scene the tour starts with. Empty or unknown: the first scene.",
+              "fieldName": "startScene"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Plain-text name of the tour, read by screen readers. Empty: \"Virtual tour\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "show-labels",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show every hotspot's label next to its marker. Without it a label shows when the marker is pointed at or focused.",
+              "fieldName": "showLabels"
+            }
+          ],
+          "superclass": {
+            "name": "LitElementWw",
+            "package": "@webwriter/lit"
+          },
+          "tagName": "webwriter-virtual-tour",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterVirtualTour",
+          "declaration": {
+            "name": "WebwriterVirtualTour",
+            "module": "src/widgets/webwriter-virtual-tour.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-virtual-tour",
+          "declaration": {
+            "name": "WebwriterVirtualTour",
+            "module": "src/widgets/webwriter-virtual-tour.ts"
+          }
+        }
+      ]
+    }
+  ]
+}
