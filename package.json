@@ -43,7 +43,7 @@
     "widget-lang-de-DE"
   ],
   "license": "MIT",
-  "author": "",
+  "author": "Frederic Salmen",
   "scripts": {
     "prepublishOnly": "npx @webwriter/build --shared-dependencies",
     "dev": "npx @webwriter/build dev --shared-dependencies",
@@ -141,5 +141,9 @@
       "uninsertable": true
     }
   },
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webwriter-app/virtual-tour.git"
+  }
 }
