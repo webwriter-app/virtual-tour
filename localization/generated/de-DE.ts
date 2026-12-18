@@ -9,7 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
-      's0bd2344404586e64': `Diese Szene hat kein Bild.`,
+      'image-file-limit': `Wählen Sie ein lesbares Bild mit höchstens 64 Megapixeln.`,
+'s0bd2344404586e64': `Diese Szene hat kein Bild.`,
 's171a47ef6f1b83f9': `Ziehen Sie das Bild oder nutzen Sie die Pfeiltasten, um sich umzusehen, und Plus und Minus zum Zoomen.`,
 's1e5148503271172a': `Beschreiben Sie das Bild in seinem Alternativtext.`,
 's1f752a33eff7b00b': `Diese Tour hat noch keine Szenen.`,

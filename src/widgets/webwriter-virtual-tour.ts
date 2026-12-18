@@ -1,5 +1,6 @@
+import { checkFileSize } from "@webwriter/widget/messages/shared";
 import { html, css, nothing, svg, type PropertyValues } from "lit";
-import { LitElementWw, type ActionDeclaration, type OptionDeclaration } from "@webwriter/lit";
+import { LitElementWw, type OptionDeclaration } from "@webwriter/lit";
 import { str } from "@lit/localize";
 import { localizer } from "@webwriter/lit/localize";
 import { Permissions } from "@webwriter/lit/permissions";
@@ -115,6 +116,8 @@ export class WebwriterVirtualTour extends LitElementWw {
     @state() private accessor imageRatio = 0;
     @state() private accessor mode: "webgl" | "flat" = "flat";
     @state() private accessor announcement = "";
+    @state() private accessor importError = "";
+    #fileRequest = 0;
     @state() private accessor selected: WebwriterVirtualTourHotspot | null = null;
     @state() private accessor moving: { hotspot: WebwriterVirtualTourHotspot; place: Place } | null = null;
     @state() private accessor revision = 0;
@@ -412,57 +415,54 @@ export class WebwriterVirtualTour extends LitElementWw {
         return true;
     }
 
-    static actions: Record<string, ActionDeclaration> = {
-        addScenes: {
-            label: { _: "Add scenes from images", de: "Szenen aus Bildern hinzufügen" },
-            input: { type: "file", accept: "image/*", multiple: true },
-        },
-    };
-
-    get options(): Record<string, OptionDeclaration> {
+    get options() {
         return {
             label: {
-                type: "string",
+                type: "text" as const,
                 label: { _: "Name of the tour", de: "Name der Tour" },
                 description: { _: "Read by screen readers.", de: "Wird von Screenreadern vorgelesen." },
             },
             startScene: {
-                type: "select",
+                type: "select" as const,
                 label: { _: "Start scene", de: "Startszene" },
                 options: [
                     { value: "", label: { _: "First scene", de: "Erste Szene" } },
                     ...this.scenes.filter((scene) => keyOf(scene)).map((scene) => ({ value: keyOf(scene), label: { _: labelOf(scene) || keyOf(scene) } })),
                 ],
             },
-            showLabels: { type: Boolean, label: { _: "Always show hotspot labels", de: "Hotspot-Beschriftungen immer zeigen" } },
+            showLabels: { type: "checkbox" as const, label: { _: "Always show hotspot labels", de: "Hotspot-Beschriftungen immer zeigen" } },
+            addScenes: {
+                type: "file" as const, accept: "image/*", multiple: true,
+                label: { _: "Add scenes from images", de: "Szenen aus Bildern hinzufügen" },
+            },
         };
     }
 
     /**
-     * Adds a scene for each image file, after the last scene: an image about twice as wide as high becomes a 360°
+     * Prepares an edit that adds a scene for each image after the last scene: an image about twice as wide as high becomes a 360°
      * panorama, any other a static picture. The image is stored in the document as a data URL.
      */
-    async addScenes(files: File[]): Promise<void> {
+    async addScenes(files: File[]) {
         const created: WebwriterVirtualTourScene[] = [];
         const document = this.ownerDocument;
         const keys = new Set(this.scenes.map(keyOf));
-        for (const file of files ?? []) {
+        for (const file of files) {
             if (!file.type.startsWith("image/")) continue;
-            let panorama = false;
-            try {
-                const bitmap = await createImageBitmap(file);
-                panorama = looksLikePanorama(bitmap.width, bitmap.height);
-                bitmap.close();
-            } catch {
-                if (file.type !== "image/svg+xml") continue;
-            }
+            await checkFileSize(this, file, 8);
             const source = await new Promise<string>((done, fail) => {
                 const reader = new FileReader();
                 reader.onload = () => done(String(reader.result));
-                reader.onerror = () => fail(reader.error);
+                reader.onerror = reader.onabort = () => fail(reader.error);
                 reader.readAsDataURL(file);
             }).catch(() => "");
-            if (!source) continue;
+            const image = document.createElement("img");
+            image.src = source;
+            image.alt = "";
+            const decoded = source && await image.decode().then(() => true, () => false);
+            if (!decoded || image.naturalWidth * image.naturalHeight > 64_000_000) {
+                throw new Error(this.msg("Choose a readable image of at most 64 megapixels.", { id: "image-file-limit" }));
+            }
+            const panorama = file.type !== "image/svg+xml" && looksLikePanorama(image.naturalWidth, image.naturalHeight);
             const scene = document.createElement(SCENE) as WebwriterVirtualTourScene;
             const key = uniqueKey(keys);
             keys.add(key);
@@ -471,16 +471,15 @@ export class WebwriterVirtualTour extends LitElementWw {
             if (name) scene.setAttribute("label", name);
             if (!panorama) scene.setAttribute("type", "static");
             const picture = document.createElement("picture");
-            const image = document.createElement("img");
-            image.setAttribute("src", source);
-            image.setAttribute("alt", "");
             picture.append(image);
             scene.append(picture, document.createElement("p"));
             created.push(scene);
         }
-        if (!created.length || !this.isConnected) return;
-        transaction(this, () => this.append(...created));
-        this.#go(created[0], false);
+        if (!created.length) return;
+        return () => {
+            this.append(...created);
+            this.#go(created[0], false);
+        };
     }
 
     connectedCallback(): void {
@@ -498,6 +497,7 @@ export class WebwriterVirtualTour extends LitElementWw {
     }
 
     disconnectedCallback(): void {
+        this.#fileRequest++;
         super.disconnectedCallback();
         this.#observer.disconnect();
         this.#resizeObserver.disconnect();
@@ -930,7 +930,17 @@ export class WebwriterVirtualTour extends LitElementWw {
         const input = event.target as HTMLInputElement;
         const files = [...(input.files ?? [])];
         input.value = "";
-        await this.addScenes(files);
+        const request = ++this.#fileRequest;
+        this.importError = "";
+        const original = this.innerHTML;
+        try {
+            const apply = await this.addScenes(files);
+            if (apply && request === this.#fileRequest && this.isConnected && this.#permissions.editing && this.innerHTML === original) {
+                transaction(this, apply);
+            }
+        } catch (error) {
+            if (request === this.#fileRequest) this.importError = (error as Error).message;
+        }
     }
 
     #renderMarker(hotspot: WebwriterVirtualTourHotspot) {
@@ -1009,6 +1019,7 @@ export class WebwriterVirtualTour extends LitElementWw {
                 </label>
                 <button type="button" @click=${() => this.fileInput?.click()}>${this.msg("Add scenes from images…")}</button>
                 <input type="file" accept="image/*" multiple hidden @change=${this.#onFiles} />
+                ${this.importError ? html`<span role="alert">${this.importError}</span>` : nothing}
                 <button type="button" aria-pressed=${String(this.placing)} ?disabled=${!scene || !imageSource(sceneImage(scene))} @click=${() => (this.placing = !this.placing)}>
                     ${this.msg("Add hotspot")}
                 </button>

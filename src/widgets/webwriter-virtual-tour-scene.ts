@@ -1,9 +1,10 @@
 import { html, css, type PropertyValues } from "lit";
-import { LitElementWw, type OptionDeclaration } from "@webwriter/lit";
+import { widgetInternals, LitElementWw, type OptionDeclaration } from "@webwriter/lit";
 import { localizer } from "@webwriter/lit/localize";
 import { Permissions } from "@webwriter/lit/permissions";
 import { customElement, property } from "lit/decorators.js";
 
+import "./scene-content.css";
 import { localizeOptions } from "../model/localize-options.js";
 import { HOTSPOT, childrenOf, optionalNumber, optionalString, sceneImage, type SceneType } from "../model/elements.js";
 import type { WebwriterVirtualTourHotspot } from "./webwriter-virtual-tour-hotspot.js";
@@ -23,7 +24,7 @@ export class WebwriterVirtualTourScene extends LitElementWw {
     localize = localizer(this, localizeOptions);
     msg = this.localize.msg;
     #permissions = new Permissions(this);
-    #internals = this.attachInternals();
+    #internals = widgetInternals(this);
 
     /** Unique key of the scene in its tour, made of letters, digits, `-` and `_`; `start-scene` and hotspot targets refer to it. */
     @property({ type: String, attribute: "scene-key", reflect: true, converter: optionalString })
@@ -57,6 +58,13 @@ export class WebwriterVirtualTourScene extends LitElementWw {
             display: block;
             margin-block-start: 0.75rem;
         }
+        /* In editable text WebKit includes the space at a line break in the scroll width. */
+        @media screen {
+            :host(:read-write) {
+                box-sizing: border-box;
+                padding-inline-end: 1ch;
+            }
+        }
         /* The tour shows the picture; read mode hides the original. */
         ::slotted(picture),
         ::slotted(img) {
@@ -75,6 +83,7 @@ export class WebwriterVirtualTourScene extends LitElementWw {
             margin-block-end: 0.5rem;
             font-size: 0.875rem;
             color: #4a4f57;
+            color: light-dark(#4a4f57, #cbd0d7);
             user-select: none;
         }
         .edit-header strong {
@@ -112,28 +121,27 @@ export class WebwriterVirtualTourScene extends LitElementWw {
         return this.#internals.states.has("active");
     }
 
-    get options(): Record<string, OptionDeclaration> {
-        // The tour sends optionschange when the type changes.
+    get options() {
         const notPanorama = this.sceneType !== "panorama";
         return {
-            label: { type: "string", label: { _: "Label", de: "Beschriftung" } },
+            label: { type: "text" as const, label: { _: "Label", de: "Beschriftung" } },
             sceneKey: {
-                type: "string",
+                type: "text" as const,
                 label: { _: "Scene key", de: "Szenenschlüssel" },
                 description: { _: "Letters, digits, - and _. Hotspots refer to it.", de: "Buchstaben, Ziffern, - und _. Hotspots verweisen darauf." },
                 pattern: "[A-Za-z0-9_\\-]{1,64}",
             },
             type: {
-                type: "select",
+                type: "select" as const,
                 label: { _: "Type", de: "Art" },
                 options: [
                     { value: "", label: { _: "360° panorama", de: "360°-Panorama" } },
                     { value: "static", label: { _: "Static picture", de: "Statisches Bild" } },
                 ],
             },
-            yaw: { type: Number, label: { _: "Start yaw (°)", de: "Start-Gierwinkel (°)" }, min: -180, max: 180, step: 0.1, hidden: notPanorama },
-            pitch: { type: Number, label: { _: "Start pitch (°)", de: "Start-Neigung (°)" }, min: -90, max: 90, step: 0.1, hidden: notPanorama },
-            fov: { type: Number, label: { _: "Start field of view (°)", de: "Start-Bildwinkel (°)" }, min: 20, max: 120, step: 1, hidden: notPanorama },
+            yaw: { type: "number" as const, label: { _: "Start yaw (°)", de: "Start-Gierwinkel (°)" }, min: -180, max: 180, step: 0.1, hidden: notPanorama },
+            pitch: { type: "number" as const, label: { _: "Start pitch (°)", de: "Start-Neigung (°)" }, min: -90, max: 90, step: 0.1, hidden: notPanorama },
+            fov: { type: "number" as const, label: { _: "Start field of view (°)", de: "Start-Bildwinkel (°)" }, min: 20, max: 120, step: 1, hidden: notPanorama },
         };
     }
 

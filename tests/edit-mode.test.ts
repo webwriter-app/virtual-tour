@@ -29,10 +29,26 @@ describe("<webwriter-virtual-tour> in edit mode", function () {
     });
     afterEach(unmount);
 
+    it("keeps a wrapping scene description inside the editing area", async function () {
+        const description = document.createElement("p");
+        description.textContent = "Drag the picture, or use the arrow keys, to look around. Plus and minus zoom.";
+        tour.currentScene!.append(description);
+        const box = tour.parentElement!;
+        box.style.cssText = "width: 300px; font: 16px Arial, sans-serif;";
+        await settle();
+        assert.isAtMost(box.scrollWidth, box.clientWidth);
+        assert.equal(description.isContentEditable, true);
+    });
+
     it("shows the authoring bar and the scene's parts for editing", function () {
         assert.exists(root().querySelector(".edit-bar"));
         const picture = tour.currentScene!.querySelector("picture")!;
         assert.notEqual(getComputedStyle(picture).display, "none");
+        const image = picture.querySelector("img")!;
+        image.width = 2048;
+        assert.isAtMost(image.getBoundingClientRect().width, picture.getBoundingClientRect().width, "the preview fits its frame");
+        assert.equal(image.width, image.clientWidth);
+        assert.equal(image.getAttribute("width"), "2048", "the authored size is preserved");
         const hotspot = tour.querySelector<WebwriterVirtualTourHotspot>('[label="Ticket desk"]')!;
         assert.isAbove(hotspot.getBoundingClientRect().height, 0, "a hotspot's content is edited in place");
         assert.isNull(hotspot.shadowRoot!.querySelector("dialog"));
@@ -132,7 +148,9 @@ describe("<webwriter-virtual-tour> in edit mode", function () {
         tour.setAttribute("contenteditable", "true");
         await settle();
         assert.include(root().querySelector(".empty")!.textContent!, "Add scenes");
-        await tour.addScenes([await imageFile("Atrium.png", 400, 200), await imageFile("plan.png", 300, 300), new File(["x"], "notes.txt", { type: "text/plain" })]);
+        const apply = await tour.addScenes([await imageFile("Atrium.png", 400, 200), await imageFile("plan.png", 300, 300), new File(["x"], "notes.txt", { type: "text/plain" })]);
+        assert.lengthOf(tour.scenes, 0);
+        apply!();
         await settle();
         const scenes = tour.scenes;
         assert.equal(scenes.length, 2);
@@ -147,6 +165,20 @@ describe("<webwriter-virtual-tour> in edit mode", function () {
         assert.match(image.getAttribute("src")!, /^data:image\/png;base64,/);
         assert.equal(image.getAttribute("alt"), "");
         assert.equal(tour.currentScene, scenes[0]);
+    });
+
+    it("rejects oversized or undecodable images without importing a partial batch", async function () {
+        tour = await mount(`<webwriter-virtual-tour></webwriter-virtual-tour>`);
+        tour.setAttribute("contenteditable", "true");
+        const large = new File(["x"], "large.png", { type: "image/png" });
+        Object.defineProperty(large, "size", { value: 8 * 1024 * 1024 + 1 });
+        for (const file of [large, new File(["not an image"], "invalid.svg", { type: "image/svg+xml" })]) {
+            let message = "";
+            try { await tour.addScenes([await imageFile("valid.png", 200, 200), file]); }
+            catch (err) { message = (err as Error).message; }
+            assert.include(message, file === large ? "8 MiB" : "64 megapixels");
+            assert.lengthOf(tour.scenes, 0);
+        }
     });
 
     it("leaves edit mode cleanly", async function () {

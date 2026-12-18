@@ -1,0 +1,6 @@
+/* ::slotted(picture) can size the preview, but cannot select its image. */
+webwriter-virtual-tour-scene:state(editing) > picture > img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+}
