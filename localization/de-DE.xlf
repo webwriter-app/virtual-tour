@@ -146,6 +146,10 @@
   <source>Drag or use the arrow keys to look around, plus and minus to zoom.</source>
         <target>Ziehen Sie das Bild oder nutzen Sie die Pfeiltasten, um sich umzusehen, und Plus und Minus zum Zoomen.</target>
 </trans-unit>
+<trans-unit id="image-file-limit">
+  <source>Choose a readable image of at most 64 megapixels.</source>
+        <target>Wählen Sie ein lesbares Bild mit höchstens 64 Megapixeln.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Virtual Tour (`@webwriter/virtual-tour@1.0.0`)
-[License: MIT](LICENSE) · Version 1.0.0 · `npm install @webwriter/virtual-tour`
+# Virtual Tour (`@webwriter/virtual-tour@1.1.0`)
+[License: MIT](LICENSE) · Version 1.1.0 · `npm install @webwriter/virtual-tour`
 
 Explore places in 360° panoramas and pictures connected by hotspots.
 <!-- webwriter:metadata:end -->
@@ -131,7 +131,7 @@ panoramas with its own WebGL 2 shader. Without WebGL a panorama is shown flat, a
 **Methods:**
 - `goTo(sceneKey)`: Goes to the scene with this `scene-key`. Returns false if there is none.
 - `back()`: Goes back to the scene shown before. Returns false at the start of the tour.
-- `addScenes(files)`: Adds a scene for each image file, after the last scene: an image about twice as wide as high becomes a 360° panorama, any other a static picture. The image is stored in the document as a data URL.
+- `addScenes(files)`: Prepares an edit that adds a scene for each image after the last scene: an image about twice as wide as high becomes a 360° panorama, any other a static picture. The image is stored in the document as a data URL.
 
 **Editing config:** `label: Virtual Tour` · `content: webwriter-virtual-tour-scene+` · `resize: inline`
 
@@ -231,4 +231,4 @@ Examples and templates that WebWriter inserts as they are: Virtual Tour (`@webwr
 <!-- webwriter:reference:end -->
 
 ---
-*Generated with @webwriter/build@1.16.0*
+*Generated with @webwriter/build@2.0.0*

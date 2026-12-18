@@ -1,5 +1,5 @@
 import { html, css, nothing, type PropertyValues } from "lit";
-import { LitElementWw, type OptionDeclaration } from "@webwriter/lit";
+import { widgetInternals, LitElementWw, type OptionDeclaration } from "@webwriter/lit";
 import { str } from "@lit/localize";
 import { localizer } from "@webwriter/lit/localize";
 import { Permissions } from "@webwriter/lit/permissions";
@@ -127,6 +127,7 @@ export class WebwriterVirtualTourHotspot extends LitElementWw {
             padding-block: 0.5rem 0.25rem;
             font-size: 0.875rem;
             color: #4a4f57;
+            color: light-dark(#4a4f57, #cbd0d7);
             user-select: none;
         }
         .edit-header strong {
@@ -146,7 +147,7 @@ export class WebwriterVirtualTourHotspot extends LitElementWw {
         }
     `;
 
-    #internals = this.attachInternals();
+    #internals = widgetInternals(this);
 
     /** The scene this hotspot belongs to, or null outside a scene. */
     get scene(): HTMLElement | null {
@@ -202,15 +203,15 @@ export class WebwriterVirtualTourHotspot extends LitElementWw {
         else this.#internals.states.delete("selected");
     }
 
-    get options(): Record<string, OptionDeclaration> {
+    get options() {
         const tour = this.scene?.parentElement;
         const scenes = tour?.localName === TOUR ? childrenOf<HTMLElement>(tour, SCENE) : [];
         // The tour sends optionschange when the scene's type or the scenes change.
         const isStatic = this.scene?.getAttribute("type") === "static";
         return {
-            label: { type: "string", label: { _: "Label", de: "Beschriftung" } },
+            label: { type: "text" as const, label: { _: "Label", de: "Beschriftung" } },
             target: {
-                type: "select",
+                type: "select" as const,
                 label: { _: "Goes to scene", de: "Führt zur Szene" },
                 options: [
                     { value: "", label: { _: "None: opens the content", de: "Keine: öffnet den Inhalt" } },
@@ -222,10 +223,10 @@ export class WebwriterVirtualTourHotspot extends LitElementWw {
                         })),
                 ],
             },
-            yaw: { type: Number, label: { _: "Yaw (°)", de: "Gierwinkel (°)" }, min: -180, max: 180, step: 0.1, hidden: isStatic },
-            pitch: { type: Number, label: { _: "Pitch (°)", de: "Neigung (°)" }, min: -90, max: 90, step: 0.1, hidden: isStatic },
-            x: { type: Number, label: { _: "x (%)", de: "x (%)" }, min: 0, max: 100, step: 0.1, hidden: !isStatic },
-            y: { type: Number, label: { _: "y (%)", de: "y (%)" }, min: 0, max: 100, step: 0.1, hidden: !isStatic },
+            yaw: { type: "number" as const, label: { _: "Yaw (°)", de: "Gierwinkel (°)" }, min: -180, max: 180, step: 0.1, hidden: isStatic },
+            pitch: { type: "number" as const, label: { _: "Pitch (°)", de: "Neigung (°)" }, min: -90, max: 90, step: 0.1, hidden: isStatic },
+            x: { type: "number" as const, label: { _: "x (%)", de: "x (%)" }, min: 0, max: 100, step: 0.1, hidden: !isStatic },
+            y: { type: "number" as const, label: { _: "y (%)", de: "y (%)" }, min: 0, max: 100, step: 0.1, hidden: !isStatic },
         };
     }
 
